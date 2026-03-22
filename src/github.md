@@ -198,3 +198,209 @@ git push -u origin feature/新功能
 
 # 5. 完成后创建PR或合并到main
 ```
+
+
+2026-3-23
+### 上班代码拉取提交基本流程
+
+1. 拉主分支最新代码
+git pull origin feature/v0.0.2
+
+2. 查看修改内容
+git status
+git diff 文件名
+
+3. 只添加需要提交的文件
+git add src/tabbar/config.ts
+git add src/tabbar/index.vue
+git add src/pages/order/
+git add src/static/images/order/
+
+4. 提交（规范格式）
+git commit -m "feat: 新增订单页面"
+
+
+5. 推送到自己分支
+git push origin feature/v0.0.2-wgt
+* 第一次推送到远程的仓库必须要加 -u
+```git
+git push -u origin feature/v0.0.2-wgt
+```
+---
+
+
+# 🚀 开发者标准流程
+## 1. 开发前：拉取主分支最新代码
+```bash
+# 切换到主分支
+git checkout feature/v0.0.2
+
+# 拉最新代码
+git pull origin feature/v0.0.2
+
+# 切回自己的分支
+git checkout feature/v0.0.2-wgt
+
+# 把主分支代码合并到自己分支（避免冲突）
+git merge feature/v0.0.2
+```
+
+## 2. 开发完：查看修改
+```bash
+# 查看修改了哪些文件
+git status
+
+# 查看具体改动（可选）
+git diff
+```
+
+## 3. 添加要提交的文件
+```bash
+git add src/tabbar/config.ts
+git add src/tabbar/index.vue
+git add src/pages/order/
+git add src/static/images/order/
+```
+
+## 4. 规范提交
+```bash
+git commit -m "feat: 新增订单页面、tabbar配置、订单图标"
+```
+
+## 5. 推送到自己的分支
+```bash
+# 第一次推送（必须加 -u）
+git push -u origin feature/v0.0.2-wgt
+
+# 以后再次推送，直接用
+git push
+```
+
+## 6. 提 PR（组长就能看到了）
+```bash
+gh pr create --base feature/v0.0.2 --head feature/v0.0.1-chuqing --title "feat: 新增" --body "新增github.md"
+```
+
+---
+
+# ✅ 你的任务到此 **全部完成**
+剩下的：
+- 审核 PR
+- 合并代码
+- 部署更新
+
+都是 **组长/管理员** 做的，你不用管！
+
+---
+
+# 🔥 **组长专用 Git 流程（完整、简洁、公司标准）**
+你是**组长 / 仓库管理员**，只负责**审核、合并、管理代码**，不用写业务代码。
+
+我给你整理**最干净、最实用**的组长流程👇
+
+---
+
+# ✅ 一、组长日常工作（核心）
+1. 看组员提交的 **PR**
+2. **审核代码**（有没有问题）
+3. **通过/驳回**
+4. **合并到主分支**
+5. 保持主分支稳定
+
+---
+
+# ✅ 二、组长完整命令行流程
+
+## 1. 拉取最新主分支代码（随时保持最新）
+```bash
+git checkout feature/v0.0.2
+git pull origin feature/v0.0.2
+```
+
+---
+
+## 2. 查看所有待审核的 PR（命令行）
+```bash
+gh pr list
+```
+会显示：
+- 谁提的
+- 改了什么
+- 能不能合并
+
+---
+
+## 3. 查看某个 PR 的代码改动（审核）
+```bash
+gh pr checkout 12
+# 12 是 PR 编号
+```
+
+```bash
+gh pr diff 12
+```
+
+---
+
+## 4. 审核 PR（通过 / 驳回）
+### ✅ 通过（同意合并）
+```bash
+gh pr review 12 --approve
+```
+
+### ❌ 驳回（要求修改）
+```bash
+gh pr review 12 --request-changes --body "代码有问题，请修改XXX"
+```
+
+---
+
+## 5. 审核通过 → 合并到主分支
+```bash
+gh pr merge 12 --squash
+```
+--squash：让主分支历史干净整洁
+
+---
+
+## 6. 合并后，本地同步最新代码
+```bash
+git checkout feature/v0.0.2
+git pull
+```
+
+---
+
+## 7. （可选）合并后删除组员旧分支
+```bash
+gh pr edit 12 --delete-branch
+```
+
+---
+
+# ✅ 三、组长网页端操作（更简单）
+1. 打开 GitHub → Pull requests
+2. 点进组员的 PR
+3. 点 **Files changed** 看代码
+4. 点 **Review changes → Approve**
+5. 点 **Merge pull request**
+6. 完成
+
+---
+
+# ✅ 四、组长最重要的 3 条命令
+```bash
+gh pr list       # 查看所有PR
+gh pr review --approve  # 审核通过
+gh pr merge --squash    # 合并代码
+```
+
+---
+
+# 🎯 一句话总结组长工作
+**查看 PR → 审核代码 → 批准 → 合并 → 保持主分支稳定**
+
+---
+
+需要我把**【组员流程 + 组长流程】合成一份完整团队文档**吗？
+你直接发给团队用就行！
